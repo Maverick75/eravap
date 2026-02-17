@@ -1,0 +1,107 @@
+{
+  "server_list": {
+    "eravap_ic": {
+      "comm": "tcp",
+      "host": "0.0.0.0",
+      "port": "5020",
+      "framer": "socket"
+    }
+  },
+  "device_list": {
+    "eravap": {
+      "setup": {
+        "type exception": true,
+        "shared blocks": true,
+        "co size": 0,
+        "di size": 0,
+        "ir size": 0,
+        "hr size": 40075,
+        "defaults": {
+          "value": {
+            "bits": 0,
+            "uint16": 0,
+            "uint32": 0,
+            "float32": 0.0,
+            "string": ""
+          },
+          "action": {
+            "bits": null,
+            "uint16": "random",
+            "uint32": "random",
+            "float32": "random",
+            "string": null
+          }
+        }
+      },
+      "invalid": [[1, 40060]],
+      "float32": [],
+      "string": [],
+      "write": [],
+      "repeat": [],
+      "bits": [],
+      "uint16": [
+        {
+          "description": "battery voltage [multiplier: 0.1, unit: Vdc]",
+          "addr": 40061,
+          "action": "random",
+          "value": 125,
+          "parameters": { "minval": 123, "maxval": 129 }
+        },
+        {
+          "description": "oil pressure [multiplier: 0.1, unit: kPa]",
+          "addr": 40062,
+          "action": "random",
+          "parameters": { "minval": 400, "maxval": 600 }
+        },
+        {
+          "description": "oil temperature [multiplier: 0.1, unit: degF]",
+          "addr": 40063,
+          "action": "random",
+          "parameters": { "minval": 1800, "maxval": 2000 }
+        },
+        {
+          "description": "coolant temperature [multiplier: 0.1, unit: degC]",
+          "addr": 40064,
+          "action": "random",
+          "parameters": { "minval": 900, "maxval": 1050 }
+        },
+        {
+          "description": "intake manifold temperature [multiplier: 0.1, unit: degF]",
+          "addr": 40065,
+          "action": "random",
+          "parameters": { "minval": -40, "maxval": 410 }
+        },
+        {
+          "description": "fuel temperature [multiplier: 0.1, unit: degF]",
+          "addr": 40066,
+          "action": "random",
+          "parameters": { "minval": -40, "maxval": 410 }
+        },
+        {
+          "description": "fuel rate [multiplier: 0.05, unit: gal/hr]",
+          "addr": 40067,
+          "action": "random",
+          "parameters": { "minval": 1700, "maxval": 2100 }
+        },
+        {
+          "description": "average engine speed [multiplier: 1, unit: rpm]",
+          "addr": 40068,
+          "action": "random",
+          "parameters": { "minval": 1200, "maxval": 1800 }
+        }
+      ],
+      "uint32": [
+        {
+          "description": "engine running time [multiplier: 0.1, unit: seconds]",
+          "addr": [40070, 40071],
+          "action": "uptime"
+        },
+        {
+          "description": "total fuel consumption [multiplier: 0.1, unit: gallons]",
+          "addr": [40072, 40073],
+          "action": "increment"
+        }
+      ]
+    }
+  }
+}
